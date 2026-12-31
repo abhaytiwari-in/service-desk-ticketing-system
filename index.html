@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A hands-on service desk ticketing lab for practicing incident and service request management.">
+  <title>Service Desk | Ticketing Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Service Desk home">
+        <span class="brand-mark">SD</span><span>Service<span class="brand-light">Desk</span><small>TRAINING WORKSPACE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-view="tickets"><span class="nav-icon">▤</span> All tickets <span class="nav-count" id="nav-ticket-count">10</span></button>
+        <button class="nav-link" data-view="knowledge"><span class="nav-icon">▧</span> Knowledge base</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-card"><div class="avatar">AA</div><div><strong>Alex Analyst</strong><small>Service Desk · L1</small></div><span class="online-dot"></span></div>
+        <div class="sidebar-note">Practice environment<br><span>Changes are saved in this browser.</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="top-actions"><span class="environment"><i></i> Training instance</span><button class="primary-btn compact" id="new-ticket-top">＋ New ticket</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">SERVICE OPERATIONS</p><h1>Good morning, Alex</h1><p class="subheading">Here’s what’s happening across your service desk today.</p></div>
+          <button class="primary-btn" id="new-ticket-main">＋ Create ticket</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Open tickets</span><span class="stat-icon orange">▤</span></div><strong id="stat-open">0</strong><small><b class="neutral" id="stat-open-note">Across all priorities</b></small></article>
+          <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon blue">◷</span></div><strong id="stat-progress">0</strong><small>Being actively worked</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Escalated to L2</span><span class="stat-icon purple">⇧</span></div><strong id="stat-escalated">0</strong><small>Needs specialist support</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><strong id="stat-resolved">0</strong><small>Awaiting closure or closed</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel recent-panel">
+            <div class="panel-heading"><div><h2>Recent tickets</h2><p>Latest activity in your queue</p></div><button class="text-btn" data-go="tickets">View all tickets →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Short description</th><th>Priority</th><th>Status</th><th>Assignee</th></tr></thead><tbody id="recent-tickets"></tbody></table></div>
+          </section>
+          <section class="panel distribution-panel">
+            <div class="panel-heading"><div><h2>Queue snapshot</h2><p>Tickets by priority</p></div></div>
+            <div id="priority-breakdown" class="priority-breakdown"></div>
+            <div class="queue-footer"><span>Ticket records</span><strong id="queue-total">0</strong></div>
+          </section>
+        </div>
+        <section class="panel workflow-panel">
+          <div class="panel-heading"><div><h2>Ticket lifecycle</h2><p>Follow the standard service desk workflow</p></div><span class="pill neutral-pill">ITIL-aligned practice</span></div>
+          <div class="lifecycle-row">
+            <div class="life-step"><span class="life-number">01</span><b>New</b><small>Log & classify</small></div><span class="life-arrow">→</span>
+            <div class="life-step"><span class="life-number">02</span><b>In progress</b><small>Assign & investigate</small></div><span class="life-arrow">→</span>
+            <div class="life-step"><span class="life-number">03</span><b>L2 escalation</b><small>Specialist support</small></div><span class="life-arrow">→</span>
+            <div class="life-step"><span class="life-number">04</span><b>Resolved</b><small>Document solution</small></div><span class="life-arrow">→</span>
+            <div class="life-step"><span class="life-number">05</span><b>Closed</b><small>Confirm & close</small></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-tickets">
+        <div class="page-heading"><div><p class="eyebrow">SERVICE OPERATIONS</p><h1>All tickets</h1><p class="subheading">Create, assign, prioritize and manage the ticket lifecycle.</p></div><button class="primary-btn" id="new-ticket-list">＋ Create ticket</button></div>
+        <section class="panel tickets-panel">
+          <div class="filters">
+            <div class="search-box"><span>⌕</span><input id="ticket-search" type="search" placeholder="Search ID, requester or description…"></div>
+            <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>In Progress</option><option>L2 Escalation</option><option>Resolved</option><option>Closed</option></select>
+            <select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+            <select id="type-filter" aria-label="Filter by type"><option value="">All types</option><option>Incident</option><option>Service Request</option></select>
+            <button class="secondary-btn" id="export-csv">↓ Export CSV</button>
+          </div>
+          <div class="table-wrap"><table class="full-table"><thead><tr><th>Ticket</th><th>Short description</th><th>Requester</th><th>Category</th><th>Priority</th><th>Status</th><th>Assigned to</th><th>Updated</th></tr></thead><tbody id="all-tickets"></tbody></table></div>
+          <div class="table-foot"><span id="ticket-result-count">0 tickets</span><span>Click a ticket to view and update its record.</span></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-knowledge">
+        <div class="page-heading"><div><p class="eyebrow">SELF-SERVICE & DOCUMENTATION</p><h1>Knowledge base</h1><p class="subheading">Quick fixes and repeatable procedures for common support issues.</p></div><button class="primary-btn" id="new-article">＋ Add article</button></div>
+        <div class="knowledge-grid" id="knowledge-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="ticket-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+      <div class="modal-header"><div><p class="eyebrow">SERVICE DESK RECORD</p><h2 id="ticket-modal-title">Create a ticket</h2></div><button class="icon-btn" data-close="ticket-modal" aria-label="Close">×</button></div>
+      <form id="ticket-form">
+        <input type="hidden" id="edit-ticket-id">
+        <div class="form-grid">
+          <label class="span-2">Short description<input id="f-short" required maxlength="120" placeholder="e.g. Unable to connect to office Wi-Fi"></label>
+          <label>Record type<select id="f-type"><option>Incident</option><option>Service Request</option></select></label>
+          <label>Requester<input id="f-requester" required placeholder="e.g. Priya Sharma"></label>
+          <label>Category<select id="f-category"><option>Hardware</option><option>Software</option><option>Network</option><option>Email</option><option>Access</option><option>Other</option></select></label>
+          <label>Subcategory<input id="f-subcategory" placeholder="e.g. Outlook / Laptop"></label>
+          <label>Impact<select id="f-impact"><option value="1">1 - High</option><option value="2" selected>2 - Medium</option><option value="3">3 - Low</option></select></label>
+          <label>Urgency<select id="f-urgency"><option value="1">1 - High</option><option value="2" selected>2 - Medium</option><option value="3">3 - Low</option></select></label>
+          <label>Assigned to<select id="f-assignee"><option>Unassigned</option><option>Alex Analyst</option><option>Jordan Lee</option><option>Sam Patel</option><option>Taylor Morgan</option><option>Network Team (L2)</option><option>Workplace Team (L2)</option></select></label>
+          <label class="span-2">Description<textarea id="f-description" rows="3" placeholder="Describe the issue, business impact and troubleshooting already attempted…"></textarea></label>
+        </div>
+        <div class="form-hint">Priority is calculated automatically from impact and urgency.</div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" data-close="ticket-modal">Cancel</button><button type="submit" class="primary-btn" id="save-ticket-btn">Create ticket</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="detail-backdrop" hidden>
+    <aside class="ticket-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header"><div><p class="eyebrow" id="drawer-ticket-id">INC0000000</p><h2 id="drawer-title">Ticket details</h2></div><button class="icon-btn" id="close-drawer" aria-label="Close">×</button></div>
+      <div id="drawer-content"></div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="article-modal" hidden>
+    <section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+      <div class="modal-header"><div><p class="eyebrow">KNOWLEDGE MANAGEMENT</p><h2 id="article-modal-title">Add knowledge article</h2></div><button class="icon-btn" data-close="article-modal" aria-label="Close">×</button></div>
+      <form id="article-form"><label>Article title<input id="article-title" required maxlength="100"></label><label>Category<select id="article-category"><option>Account & Access</option><option>Email</option><option>Network</option><option>Hardware</option><option>Software</option></select></label><label>Solution / procedure<textarea id="article-body" rows="6" required></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="article-modal">Cancel</button><button class="primary-btn" type="submit">Save article</button></div></form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
